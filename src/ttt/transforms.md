@@ -42,30 +42,30 @@ Then next to that, you'll see the results of `swap-chars` and `copy-subtree`.
 ![Zoom in on O ply group](images/transforms7.png)
 
 ## Order Of Application For Transforms
-The way this works is that transforms are applied from the furthest extents of the tree to the innermost. So here, `copy-subtree` copied `ply`, then
+Transforms are applied from the furthest extents of the tree to the innermost. So here, `copy-subtree` copied `ply`, then
 `swap-chars` swapped every X with an O throughout all those nodes.
 
 In the interest of shortening things, we can also shorten the code in our `win` condition with some new transforms. First, return to the untransformed tree and remove every `match` 
-node under `win` except the first.
+node under `win` except the first:
 
 ![Deleted the transformable matches](images/transforms8.png)
 
 Now, we're going to add a `slant` node above the original `match`.
-This node will create a slanted version of our pattern, where every column is shifted into a top-left to bottom-right slant
+This node will create a slanted version of our pattern, where every column is shifted into a top-left to bottom-right slant:
 
 ![Added slant transform](images/transforms9.png)
 
-Here we can see that we've added a new slanted node to the tree while keeping our original. If you look at the properties of the slant node, you'll find one called **remove original**.
+Here we can see that we've added a new slanted node to the tree while keeping our original. If you look at the properties of the slant node, you'll find one called **remove original**:
 
 ![Slant property inspector](images/transforms10.png)
 
-If you set it to true, the transformed tree will have the transformed version instead of the original.
+If you set it to true, the transformed tree will have the transformed version instead of the original:
 
 ![Slant remorig set to true](images/transforms11.png)
 
 We will keep it set to false however.
 
-Finally, we need the rotated versions of both of these `match` nodes, so we'll add another transform `rotate-90` as the parent of `slant`.
+Finally, we need the rotated versions of both of these `match` nodes, so we'll add another transform `rotate-90` as the parent of `slant`:
 
 ![Added rotate-90](images/transforms12.png)
 

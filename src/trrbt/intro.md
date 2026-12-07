@@ -48,6 +48,7 @@ TRRBT patterns accept most strings as valid tiles but has a few exceptions:
 - `.`: A special character that acts as a catchall when comparing patterns.
 
 Sometimes you won't need to use layers. A single layer pattern will always have the default layer name `main`, and looks like so in the editor:
+
 ![Example Pattern With One Layer](images/example3.png)
 
 Patterns have a few invariants regarding the data they hold. First is that all layers in a pattern must be the same width and height in tiles. 
@@ -58,6 +59,7 @@ Patterns are TRRBT's most important piece of data. They can be compared to make 
 
 TRRBT's only mutable data is the board. We've seen how it's mutated by reassigning the whole board with `set-board`, but for games we need to rewrite specific parts of it.
 In the editor's list of nodes are a specific set of green ones.
+
 ![List of rewrite nodes](images/rewrite-nodes-list.png)
 
 On it you'll see `set-board`. These are the *rewrite nodes*. They are capable of mutating the boards with the patterns they're provided. This chapter won't explain them all, but the editor provides all their descriptions if you're curious. We will focus on `rewrite`.

@@ -2,12 +2,12 @@
 
 [Introduction](./scoph_intro.md)
 
-# Tile Rewrite Rule Behavior Trees (TRRBT)
+# About TRRBT
 
 - [What is TRRBT?](./trrbt/intro.md)
 - [How to Use The Editor](./trrbt/editor.md)
 
-# Your First Game
+# Your First Game: Tic-Tac-Toe
 
 - [What You Will Make](./ttt/intro.md)
 - [Player Rewrites](./ttt/player.md)
