@@ -1,6 +1,6 @@
 # An Introduction to TRRBT & Scoph
 
-Tile Rewrite Rule Behavior Trees (TRRBT\[s\]) is a programming language for game designers. It allows designers to create any game played on a grid in a simple expressive grammar.
+Tile Rewrite Rule Behavior Trees (TRRBT\[s\], pronounced *turbot*) is a programming language for game designers. It allows designers to create any game played on a grid in a simple expressive grammar.
 
 Scoph is an embeddable interpreter for TRRBT programs written in Rust, but also available as a C library. 
 Game developers can use it in their development platform of choice by creating bindings, saving them a lot of time from

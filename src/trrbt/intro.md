@@ -19,11 +19,11 @@ This section of the book intends to show how to program with TRRBT with [the edi
 The basic concept of a behavior tree is a flowing graph structure. The tree has **control nodes** that manage the tree's execution, and **execution nodes** that perform tasks.
 . When a node finishes its task, it will return a *result* indicating if it *succeeded* or *failed*.
 
-![Example with an order node](images/example1.png)
+![Example with none node](images/example1.png)
 
-Above is an example TRRBT program. The `order` node is a control node that will run each of its children in order. Each of its children are `match` nodes that will perform the task of looking for their contained patterns on the board (don't worry what boards or patterns are yet). Once they perform their task, they'll return a result to their parent.
+Above is an example TRRBT program. The `none` node is a control node that will run each of its children in order. It will continue running its children as each of them fail, but quit if one of them succeeds. Each of its children are `match` nodes that will perform the task of looking for their contained patterns on the board (don't worry what boards or patterns are yet). Once they perform their task, they'll return a result to their parent.
 
-![Order's children returning success or failure to its parent](images/example1_bt_function.png)
+![None's children returning success or failure to its parent](images/example1_bt_function.png)
 
 This is the core functionality of behavior trees and how TRRBT programs decide which nodes to run in what order. There is plenty more that this book leaves out, but if you are interested you can find more [here](https://en.wikipedia.org/wiki/Behavior_tree_(artificial_intelligence,_robotics_and_control)).
 
