@@ -14,7 +14,7 @@ In `main.c`, you can use this template code:
 #include "scoph.h"
 #include <stdio.h>
 
-#define DEFAULT_LAYER "main"
+ScophIntrp *intrp;
 
 #define TRY(s)                                                                 \
   do {                                                                         \
@@ -22,7 +22,7 @@ In `main.c`, you can use this template code:
     if (code) {                                                                \
       printf("Scoph Error (%s:%d): %s\n", __FILE__, __LINE__,                  \
              scoph_strerror(code));                                            \
-      scoph_intrp_free(&ttt);                                                  \
+      scoph_intrp_free(&intrp);                                                \
       exit(1);                                                                 \
     }                                                                          \
   } while (0);
@@ -41,7 +41,6 @@ and exit with an error code.
 
 At the top of `main.c`, write:
 ```c
-ScophIntrp *intrp;
 TRY(scoph_intrp_load(&intrp, "path/to/game.json"))
 ```
 
@@ -55,7 +54,6 @@ TRY(scoph_intrp_load_json(&intrp, "{ /* your game's JSON code here */ }"))
 
 You'll need to startup the interpreter before you attempt to run your program:
 ```c
-ScophIntrp *intrp;
 TRY(scoph_intrp_load(&intrp, "path/to/game.json"))
 
 const char *name;
@@ -65,7 +63,6 @@ TRY(scoph_intrp_startup(intrp, &name, &desc))
 The name and description of your program will be put into these pointers should you need them. 
 Now that we've called startup on the interpreter, we can begin running the program. Add this to `main.c`:
 ```c
-ScophIntrp *intrp;
 TRY(scoph_intrp_load(&intrp, "path/to/game.json"))
 
 const char *name;
@@ -135,3 +132,106 @@ for (int y = 0; y < height; y++) {
 
 `scoph_get_board_cell` will get the cell at the provided layer (in this case `"main"`), coordinate (`x` and `y`), and place it into a pointer variable (`cell`).
 Then you can read the contents like any other C string.
+
+## Making Player Choices
+Add another branch to the if statement in the loop:
+```c
+    if (res == Finished) {
+        break;
+    } else if (res == WaitingForPlayerChoice) {
+        ScophPlayerChoices p;
+        TRY(scoph_intrp_check_choices(intrp, &player_choices));
+    }
+```
+
+Here, when the interpeter's status says that it's waiting for the player to make a choice,
+we load it intro a `ScophPlayerChoices`.
+
+```c
+/**
+ * Represents the set of choices that the interpreter is waiting for the player to pick
+ */
+typedef struct ScophPlayerChoices {
+  const char *player_id;
+  const struct PlayerChoices *choices;
+} ScophPlayerChoices;
+```
+We have a field `player_id` telling us the id of the player making the choice. Then we have `choices` which is a special wrapper struct that contains
+the patterns of our rewrites, and the coordinates of their matches.
+
+Your rewrites will be in the same order as they are in the tree. If it was not matched on the board it will be excluded.
+You can iterate through them like so:
+```c
+for (unsigned int choice_index; choice_index < scoph_choices_count(p); choice_index++) {
+    Pattern lhs, rhs;
+    scoph_choices_rewrites(&p, choice_index, &lhs, &rhs);
+
+    // pattern viewing methods, same as the board viewing methods
+    unsigned int pwidth, pheight;
+    scoph_pattern_size(lhs, &pwidth, &pheight);
+
+    const char *bottom_right_cell;
+    TRY(scoph_pattern_cell(lhs, pwidth - 1, pheight - 1, "main", &bottom_right_cell))
+    printf("Bottom right cell of the lhs pattern in rewrite %d: %s", choice_index, bottom_right_cell);
+
+    // checking the matches of a rewrite
+    for (unsigned int match_index = 0; 
+        match_index < scoph_choices_match_count(&p.choices, choice_index); 
+        match_index++) {
+        unsigned int match_x, match_y;
+        scoph_choices_coords(p.choices, choice_index, match_index, &match_x, &match_y);
+
+        if (match_x == pwidth - 1 && match_y == pheight - 1) {
+            // will apply this rewrite to the board and allow the game to continue
+            TRY(scoph_intrp_player_choose(intrp, choice_index, match_index))
+        }
+    }
+}
+```
+
+> [!NOTE]
+> Rewrite nodes will only appear in your `PlayerChoices` iff their left-hand side matches at least once on the board.
+
+## Viewing Outcomes
+
+Finally, we need to view the outcome and associated player ID of the game when we get a `Finished` status.
+To do this we'll initialize the struct `ScophOutcome`:
+```c
+typedef enum ScophOutcomeType {
+  Win,
+  Lose,
+  Tie,
+} ScophOutcomeType;
+
+typedef struct ScophOutcome {
+  enum ScophOutcomeType outcome;
+  /**
+   * Id of the player related to the outcome. Will be "nobody" if it's a tie
+   */
+  const char *player_id;
+} ScophOutcome;
+```
+
+In the loops if statement with the branch, we'll add:
+```c
+    if (res == Finished) {
+        ScophOutcome o;
+        TRY(scoph_get_outcome(intrp, &o));
+        
+        if (o.outcome != Tie) {
+            printf("Associated player ID is %s\n", o.player_id);
+        }
+
+        break;
+    } else if (res == WaitingForPlayerChoice) {
+        ScophPlayerChoices p;
+        TRY(scoph_intrp_check_choices(intrp, &player_choices));
+    }
+```
+
+## Conclusion
+
+The C library is meant to make TRRBT more bindable to other platforms. However this comes at the cost of memory safety and more manual manipulation
+of the interpreter. We are biased because Scoph is written in Rust, but we do recommend using it.
+
+Happy coding!
