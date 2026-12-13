@@ -15,13 +15,13 @@ To make Player O, we just need to copy the section of the tree under `gameloop` 
 To do this, we'll use `copy-subtree` to copy a node via its Node ID at another point in the tree. The subtree we want to copy is all the nodes
 under `gameloop`, so we'll need to group them all together. We'll use the transform node `group`, which will just let us mark a section of the tree with a Node ID.
 
-Select `gameloop` and click the down arrow button next to `group` in the node list. Make sure you set the Node ID of this node to be `ply`.
+Select `gameloop` and click the down arrow button next to `group` in the node list. Make sure you set the Node ID of this node to be `ply`:
 
 ![Group Down Arrow Button](images/transforms2.png)
 
 ![Added Group Node to Tree](images/transforms3.png)
 
-Next add a `swap-chars` node after our group node, set its properties **what** to X and **with** to O. Then under that add a `copy-subtree` and set its **target ID** property to `ply`.
+Next add a `swap-chars` node after our group node, set its properties **what** to X and **with** to O. Then under that add a `copy-subtree` and set its **target ID** property to `ply`:
 
 ![Added group, swap-chars and copy-subtree](images/transforms4.png)
 
@@ -33,11 +33,11 @@ In the editor under the untransformed tree editor, you'll see another view of th
 
 ![First view of the transformed tree](images/transforms5.png)
 
-We'll see our original `ply` group with Player X's code
+We'll see our original `ply` group with Player X's code:
 
 ![Zoom in on original ply group](images/transforms6.png)
 
-Then next to that, you'll see the results of `swap-chars` and `copy-subtree`.
+Then next to that, you'll see the results of `swap-chars` and `copy-subtree`:
 
 ![Zoom in on O ply group](images/transforms7.png)
 
@@ -75,4 +75,5 @@ Here the transform is applied to all of the resulting nodes from the transform c
 
 That's it! You have a full two-player game of Tic Tac Toe written with a little tree. Congratulations on writing your first TRRBT program!
 
-In the next chapter, we'll learn Scoph, the embeddable TRRBT interpreter. You can use it either as a rust crate or C library by reading each method's respective chapters. Happy coding!
+In the next chapter, we'll learn Scoph, the embeddable TRRBT interpreter. You can use it either as a rust crate or C library by reading each method's respective chapters. 
+Happy coding!

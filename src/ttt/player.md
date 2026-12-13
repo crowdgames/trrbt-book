@@ -2,18 +2,18 @@
 
 In this chapter, we'll begin by making the foundation of what will become tic-tac-toe. We'll also see how players can interact with the board and perform rewrites themselves.
 
-To start, create this tree. An order node with a `set-board` of a 3x3 grid of underscores.
+To start, create this tree. An order node with a `set-board` of a 3x3 grid of underscores:
 
 ![Base Tree](images/ttt1.png)
 
 Great, we have our board for Tic Tac Toe. Now we need to create a loop so our players can take turns marking spots. We're going to add another node after the `set-board` under
-`order`, called `loop-until-all-fail`. We'll also give it a node ID `gameloop`.
+`order`, called `loop-until-all-fail`. We'll also give it a node ID `gameloop`:
 
 ![Base Tree + loop](images/ttt2.png)
 
 You can click the help button in the editor for a similar description, but `loop-until-all-fail` will keep rerunning its branches in order until all of its children result in failures. When a `loop-until-all-fail` finishes, it will only result in a success if one of its children succeeded at least once.
 
-Next add two more nodes. `player-choice`, and then under that a `rewrite` node.
+Next add two more nodes. `player-choice`, and then under that a `rewrite` node:
 
 ![Basic Player Choice Loop](images/ttt3.png)
 
